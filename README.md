@@ -51,6 +51,8 @@ See [manufacturer manuals, CAD access and dimension sources](docs/machine-refere
 
 The sequence remains the roadmap; partial observations, cone/ridge estimation, held-out evaluation and a path-based heightmap transport model are also implemented. A closed observation-driven planning/execution loop remains planned. Simulation results require calibration and real-world validation before vehicle use.
 
+See the [retrofit architecture and publication plan](docs/retrofit-autoware-research-design.md) for the proposed elevation-map-to-CAN pipeline, dynamic pass generation, Autoware integration, signal requirements and later RL attack-pose experiments. This is a design proposal, not implemented vehicle integration.
+
 ## Architecture principles
 
 - Reuse compatible Autoware interfaces wherever practical; justify custom interfaces when existing semantics do not fit.

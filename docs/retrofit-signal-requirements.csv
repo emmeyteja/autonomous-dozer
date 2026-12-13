@@ -1,0 +1,34 @@
+semantic_signal,direction,units_or_values,required_stage,purpose_and_constraints
+control_authority_request,command,enable_disable,vehicle_core,Authenticated mode owner and expiring authority lease; actual retrofit protocol governs
+control_authority_status,feedback,manual_ready_autonomous_fault,vehicle_core,Confirm authority and distinguish readiness from command acknowledgement
+manual_override_and_interlocks,feedback,boolean_flags,vehicle_core,Operator controls implement lockout and applicable seat/door/remote interlocks; exact machine capabilities must be inventoried
+emergency_stop_status,feedback,latched_state,vehicle_core,Observe independent hardwired or validated safety stop; ordinary CAN status is not its sole implementation
+drive_demand,command,signed_m_per_s_and_yaw_rad_per_s_or_normalized_demands,vehicle_core,Map to supported speed/steering HST or independent tracks; never assume two interfaces are interchangeable
+left_right_track_demand,command,m_per_s_or_normalized,capability_dependent,Alternative to speed/steering interface only if retrofit supports independent tracks; never enable competing writers
+direction_and_range_request,command,forward_neutral_reverse_and_range,vehicle_core,Require measured stop and verified shift handshake before reversal
+direction_and_range_actual,feedback,forward_neutral_reverse_and_range,vehicle_core,Confirm requested direction/range was achieved
+service_stop_demand,command,verified_brake_or_deceleration_demand,vehicle_core,Calibrated stopping path with bounded latency; zero drive request alone may not establish stop/hold
+parking_hold_request_and_status,bidirectional,engage_release_and_actual,vehicle_core,Verify stationary holding and release interlocks; no parking brake application at arbitrary speed
+left_right_track_speed,feedback,signed_rad_per_s_or_m_per_s,vehicle_core,Include units radius conversion and direction; sprocket speed is not independent ground speed
+body_velocity_and_yaw_rate,sensor_feedback,m_per_s_and_rad_per_s,vehicle_core,Independent GNSS/IMU or other body-speed measurement for slip/tracking; may arrive outside CAN
+engine_speed_and_load,feedback,rpm_and_percent_or_torque_Nm,load_aware_control,Track power reserve lugging and load; torque/load scaling and source validity must be verified
+engine_speed_request,command,rpm_or_operating_mode,capability_dependent,Use only when retrofit grants authority; retain separate demand and achieved feedback
+hst_pressure_left_right,feedback,Pa,load_aware_control,Signed differential pressure with motor/pump state supports traction estimate; pressure is not directly blade force
+hst_displacement_or_drive_torque,feedback,displacement_or_Nm,load_aware_control,Needed with pressures for better drawbar-load estimate; account drivetrain efficiency and direction
+hydraulic_temperature_and_supply,feedback,degC_and_Pa,load_aware_control,Monitor thermal limits supply and temperature-dependent actuator behavior
+command_heartbeat_sequence_expiration,bidirectional,counter_and_time,vehicle_core,Use exact OEM alive counter CRC validity and timeout semantics; detect replay stale or missing frames
+command_acceptance_and_actuator_faults,feedback,accepted_sequence_status_fault_codes,vehicle_core,Separate accepted command from achieved motion; supervise response plausibility
+trimble_mode_ready_owner,external_feedback,manual_auto_ready_fault_and_owner,current_blade,Verify supported interface; may not be present on OEM CAN
+trimble_design_reference_request,external_command,surface_id_revision_offset_m_and_supported_mode,current_blade,Only supported programmatic design/mode operations; otherwise operator-confirmed configuration and restricted job
+trimble_reference_acceptance,external_feedback,reference_id_revision_and_ack,current_blade,Confirm active target before cutting; acknowledgement does not prove grade achieved
+blade_edge_pose_and_grade_error,external_feedback,xyz_m_attitude_rad_and_error_m,current_blade,Measured left/right cutting-edge state or sufficient equivalent; include time frame datum and quality
+blade_gnss_quality,external_feedback,fix_covariance_age_and_faults,current_blade,Validate blade solution separately from vehicle localization; two antennas do not remove attitude/datum calibration needs
+blade_override_fault_and_lockout,feedback,flags_and_codes,current_blade,Pause dependent work on loss of blade readiness manual override or fault
+lift_tilt_angle_enable_and_demand,command,normalized_valve_or_rate_targets,future_custom_blade,Only custom hydraulic owner; mutually exclusive with Trimble; no assumed degrees-versus-percent conversion
+lift_tilt_angle_cylinder_strokes,sensor_feedback,m,future_custom_blade,Absolute or referenced lengths with calibration and limits; sensor per independently relevant linkage state
+blade_pitch_demand_and_position,bidirectional,rad,optional_axis_only,Exclude from D61 policy actions unless separately actuated pitch is verified; fixed/manual pitch is a profile parameter
+cylinder_cap_and_rod_pressure,sensor_feedback,Pa,future_custom_blade,Per relevant actuator for differential force/load estimate; does not replace stroke feedback
+valve_position_or_current_and_saturation,feedback,m_or_A_or_normalized,future_custom_blade,Detect deadband saturation commanded versus achieved response and hydraulic faults where available
+blade_hold_float_and_limit_state,bidirectional,hold_raise_lower_float_and_limits,future_custom_blade,Explicit verified mode interlocks; float is never the universal fail state and limits require independent feedback
+body_imu_attitude_and_rates,sensor_feedback,rad_and_rad_per_s,vehicle_core,Body pitch/roll/yaw rates and quality for edge transform support and stability monitoring; may be off CAN
+body_gnss_pose_and_quality,sensor_feedback,position_covariance_heading_and_age,vehicle_core,Surveyed frame time lever arms and vertical datum; independent from assumed blade antenna placement
