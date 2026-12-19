@@ -1,0 +1,29 @@
+{
+  "ros_distro": "jazzy",
+  "scope": "locally exercised interfaces, not full Autoware workspace lock",
+  "packages": [
+    {
+      "package": "autoware_planning_msgs",
+      "version": "1.13.0",
+      "message_sha256": {
+        "Trajectory": "6898c3c2712355b71d9faddf748f83a7077f5b7580d3f27af472098ee07a4dc4",
+        "TrajectoryPoint": "fa2ba4041ad3fb3f007d473aeb0177d29f901702e5e2e3c7fd1bf8c54f228eda"
+      }
+    },
+    {
+      "package": "nav_msgs",
+      "version": "5.3.8",
+      "message_sha256": {
+        "Odometry": "bb00547ddf498cdbae46fd991d9d85a59f507e12e7cf01fb18a86f1111524f4f",
+        "OccupancyGrid": "3e54ec7e662bdd6d5528efab99c6e34ce3eed27ce628721fcdb4e5e1bbf8188b"
+      }
+    },
+    {
+      "package": "geometry_msgs",
+      "version": "5.3.8",
+      "message_sha256": {
+        "TwistStamped": "ffc9d5925412410b28d601c55cf386a0b3e4d5dba00920fbafb98d7201f582ca"
+      }
+    }
+  ]
+}

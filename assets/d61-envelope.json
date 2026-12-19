@@ -1,0 +1,24 @@
+{
+  "asset_kind": "project-authored box envelope; NOT OEM CAD",
+  "source_profile": "configs/komatsu_d61ex24_eu_stage_v.json",
+  "source": {
+    "url": "https://www.komatsu.eu/Assets/GetBrochureByProductName.aspx?id=D61EX%2FPX-24&langID=en",
+    "document": "D61EX/PX-24 EU Stage V brochure",
+    "printed_page": 17,
+    "accessed": "2026-11-20"
+  },
+  "units": "m",
+  "frame": "x forward, y left, z up; origin centered on full envelope in XY at ground z=0",
+  "dimensions_m": {
+    "length": 5.55,
+    "width": 3.25,
+    "height": 3.175
+  },
+  "calibrated_dynamics": false,
+  "limitations": [
+    "Fixed neutral-blade envelope; not verified for angled/raised blade or attachments",
+    "No cylinder linkage, mass center or inertia is supplied",
+    "Reference origin is not a surveyed base_link",
+    "CAD download is gated; no OEM asset was obtained or redistributed"
+  ]
+}

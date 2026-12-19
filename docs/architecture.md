@@ -1,5 +1,7 @@
 # First simulation milestone
 
+These are historical milestone notes. See [current tracked navigation](tracked-navigation.md) and the [retrofit research design](retrofit-autoware-research-design.md) for subsequent work. Estimation evaluation and path-based material transport are now implemented separately; estimation has not passed promotion into work planning.
+
 ## Implemented module boundaries
 
 - `domain`: immutable terrain snapshots, grid geometry, blade specification, job and version-bound material-pass contracts. SI units; rows represent y, columns x; grid origin is the lower-left cell edge; heights are above known flat ground.

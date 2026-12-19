@@ -172,3 +172,7 @@ The first complete research artifact should release reproducible scenarios, targ
 8. **#15:** optional future stroke-sensor blade estimation and hydraulic control, with separate ownership and validation. Do not make it a prerequisite for the current Trimble-based paper.
 
 Existing #5/#6 results are preliminary component results: supported-shape estimator quality 113/130, and uncalibrated single-stroke material conservation. They do not yet substantiate the proposed end-to-end research claims. This plan identifies additions to current issues; it does not close them or claim their acceptance criteria are met.
+
+## 19 December implementation and research update
+
+The tracked free-space slice is implemented under #16; see [navigation](tracked-navigation.md) for the exact supported contracts, real ROS topic tests and planar/uncalibrated limits. No bicycle/Ackermann model is used. The broader target is polygon-conditioned attack/pass/implement optimization (#18). Method selection (#17) compares calibrated analytical optimization, sampling, learned-world-model MPC and RL; RL is not a mandatory outcome. See the [historical and modern research review](earthmoving-method-selection.md). Current NVIDIA documentation also describes Newton/MPM support in Isaac; simulator choice must be version-specific and experimentally validated.

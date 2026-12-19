@@ -16,6 +16,8 @@ plots = ["matplotlib>=3.6,<4"]
 
 [project.scripts]
 dozer-demo = "autonomous_dozer.cli:main"
+dozer-motion = "autonomous_dozer.navigation_cli:main"
+dozer-motion-ros = "autonomous_dozer.ros_navigation_node:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

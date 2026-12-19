@@ -53,6 +53,8 @@ The sequence remains the roadmap; partial observations, cone/ridge estimation, h
 
 See the [retrofit architecture and publication plan](docs/retrofit-autoware-research-design.md) for the proposed elevation-map-to-CAN pipeline, dynamic pass generation, Autoware integration, signal requirements and later RL attack-pose experiments. This is a design proposal, not implemented vehicle integration.
 
+See the [implemented tracked navigation slice](docs/tracked-navigation.md) for capability-aware free-space planning, tracked predictive control and real ROS/Autoware topic tests. The [research-led method review](docs/earthmoving-method-selection.md) covers classical terramechanics through modern optimization/world-model/RL alternatives; RL remains a candidate, not a required winner.
+
 ## Architecture principles
 
 - Reuse compatible Autoware interfaces wherever practical; justify custom interfaces when existing semantics do not fit.
