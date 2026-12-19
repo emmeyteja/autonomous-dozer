@@ -176,3 +176,28 @@ def test_navigation_cli_artifacts_and_no_overwrite(tmp_path):
     assert np.load(output/'navigation.npz')['commands'].shape[1]==2
     with pytest.raises(FileExistsError):
         main(['--scenario','straight','--output',str(output)])
+
+
+def test_planning_deadline_returns_no_partial_path():
+    c=world()
+    r=plan_freespace(c,Pose2(2,2,0),Pose2(8,6,0),Mobility(),SearchConfig(timeout_s=1e-9))
+    assert r.status=='timeout' and r.plan is None
+
+
+def test_forward_only_turn_uses_no_reverse_or_pivot_primitives():
+    c=world();m=Mobility(allow_reverse=False)
+    r=plan_freespace(c,Pose2(5,5,0),Pose2(4,7,math.pi),m,SearchConfig(timeout_s=20))
+    assert r.status=='success'
+    assert all(s.drive.speed_mps>0 for s in r.plan.segments)
+
+
+def test_measured_stop_before_forward_reverse_cusp():
+    from autonomous_dozer.freespace import Segment,MotionPlan
+    m=Mobility();start=Pose2(3,3,0);middle=Pose2(4,3,0);end=Pose2(3.5,3,0)
+    p=MotionPlan((Segment(start,middle,Drive(.5,0),2),Segment(middle,end,Drive(-.5,0),1)),
+                 start,end,end,'site',0,0,m,.2,.15)
+    final,history,status=rollout(p,world(),max_steps=300)
+    assert status=='complete'
+    assert any(d.command.speed_mps>0 for _,d in history) and any(d.command.speed_mps<0 for _,d in history)
+    assert any(d.status=='phase_stopped' and abs(s.drive.speed_mps)<=.025 for s,d in history)
+    assert abs(final.pose.x_m-end.x_m)<.15
